@@ -83991,7 +83991,8 @@ function cameraView(dt){
   camAim.lerp(gripAt.set(caughtX,-1.25,-.6),k)
  }
  if(dragging()){
-  const blend=smooth(clamp(catchAge/.76)),back=3.64*pullAmount(),side=hp.x>0?-1:1;
+  // The hound's jaw can pull hp.x across center. Keep the side chosen at capture.
+  const blend=smooth(clamp(catchAge/.76)),back=3.64*pullAmount(),side=caughtX>0?-1:1;
   camera.position.lerp(gripAt.set(clamp(caughtX+side*4.14,-3.14,3.14),1.74+portrait*.68,back+3.52+portrait*3.09),blend);
   camAim.lerp(gripAt.set(caughtX,.65,back+1.54),blend)
  }

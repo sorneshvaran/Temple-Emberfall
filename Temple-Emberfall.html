@@ -89,9 +89,8 @@ body:is([data-state=paused],[data-state=lost]) #result{display:block;font:normal
 body:is([data-state=paused],[data-state=lost]) .start{bottom:19%}
 @media(pointer:coarse),(max-width:760px){
  .desktop{display:none}.mobile{display:flex}
- [data-state=playing] nav{position:fixed;display:flex;bottom:max(5%,calc(env(safe-area-inset-bottom) + 8px));left:max(5%,env(safe-area-inset-left));right:max(5%,env(safe-area-inset-right));gap:clamp(8px,2vw,18px);pointer-events:none}
- nav button{border-radius:50%;pointer-events:auto;color:#ffdf9c;background:#03151dbf;border:2px solid #d1a262;box-shadow:inset 0 0 0 3px #061317,inset 0 0 0 4px #d1a26288;width:clamp(52px,15vmin,82px);aspect-ratio:1;font:normal 28px/1 "Segoe UI",sans-serif;letter-spacing:0}
- nav button:nth-child(3){margin-left:auto}
+ body{--combat-size:clamp(68px,18vmin,92px);--combat-bottom:max(5%,calc(env(safe-area-inset-bottom) + 12px))}
+ [data-state=playing] nav{display:block;position:fixed;right:max(5%,calc(env(safe-area-inset-right) + 12px));bottom:var(--combat-bottom)}
  #hero{width:33vw}.name{letter-spacing:.075em}.best{letter-spacing:.09em}
  .right{gap:9px}#pause{width:41px;height:41px}
  .start{bottom:max(6%,calc(env(safe-area-inset-bottom) + 12px))}
@@ -118,12 +117,12 @@ body:is([data-state=paused],[data-state=lost]) .start{bottom:19%}
 #reserves svg{width:1.64em;height:1.5em;fill:#091a20;stroke:#c4a577;stroke-width:1.9}
 #reserves .filled{fill:#3fffc5;stroke:#ddfff5;filter:drop-shadow(0 0 5px #10ffbfad)}
 #hint.bonus{color:#89ffdd}
-#attack{position:absolute;right:0;bottom:calc(100% + 12px);box-shadow:0 0 0 2px #08151e,inset 0 0 0 3px #081919,inset 0 0 0 4px #ffdc944d;background:radial-gradient(at 50% 20%,#79401b,#28160c);width:clamp(61px,17vmin,95px);font:bold 15px Georgia,serif;letter-spacing:.08em}
-#attack span{display:block;font:700 9px "Segoe UI",sans-serif;letter-spacing:.05em;margin-top:2px}
+#attack{background:radial-gradient(at 50% 20%,#79401b,#28160c)}
+.weapon-icon,.touch-label{display:none}
 #attack.armed{background:radial-gradient(at 45% 30%,#197961,#062b2a);border-color:#88ffe0;box-shadow:0 0 17px #22ffbb66,inset 0 0 0 3px #031713;color:#e0fff6}
 #attack.swing{transform:scale(.93);filter:brightness(1.35)}
 @media(max-width:520px){#hero{width:40vw}#reserves{font-size:8px}#hero .name{font-size:9px;margin-left:12%}#hint{font-size:11px;padding:.55em 1em;letter-spacing:.08em}}
-@media(max-height:450px) and (orientation:landscape){#reserves{font-size:8px}#attack{bottom:6px;right:calc(2 * clamp(52px,15vmin,82px) + 2 * clamp(8px,2vw,18px))}#hint{font-size:11px}}
+@media(max-height:450px) and (orientation:landscape){#reserves{font-size:8px}#hint{font-size:11px}}
 
 
 body:not([data-state=ready]) .how{display:none}
@@ -146,8 +145,8 @@ body:has(#guide:not([hidden])){touch-action:pan-y}
 #guidePlay{display:block;margin:4px auto 0;background:linear-gradient(#ffeaad,#d89b4e);color:#281406;font-size:12px;padding:13px 24px;box-shadow:inset 0 0 0 2px #492c13}
 #closeGuide{position:absolute;right:11px;top:11px;width:36px;height:36px;font:24px Georgia,serif;letter-spacing:0}
 [data-state=playing] #perks{position:fixed;right:3.25vw;bottom:4vh;display:flex;gap:6px;align-items:flex-end;flex-direction:column;pointer-events:none}
-#perks span,#shoot,#danger{border:1px solid #80dcca85;background:#04141dec;color:#a5ffe6;text-shadow:0 1px 3px #000;font:700 12px/1.2 "Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 13px}
-#perks span:empty,#shoot[hidden]{display:none}
+#perks>span,#shoot,#danger{border:1px solid #80dcca85;background:#04141dec;color:#a5ffe6;text-shadow:0 1px 3px #000;font:700 12px/1.2 "Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 13px}
+#perks>span:empty,#shoot:disabled{display:none}
 #shoot{pointer-events:auto;color:#ffdf99;border-color:#c4934e;min-height:46px}
 #shoot.armed{box-shadow:0 0 15px #ff9f3190;background:#5e300b}
 #rounds{font-size:17px;padding-left:4px}
@@ -155,18 +154,22 @@ body:has(#guide:not([hidden])){touch-action:pan-y}
 #danger.risk{color:#ffad94;border-color:#f3764d}
 @media(max-width:630px){.manual{display:block}#guide article{font-size:14px}#guide h2{margin-top:10px}.manual h3{margin-top:1.2em}}
 @media(pointer:coarse),(max-width:760px){
- [data-state=playing] #perks{right:auto;left:max(5%,env(safe-area-inset-left));bottom:calc(max(5%,env(safe-area-inset-bottom) + 8px) + clamp(52px,15vmin,82px) + 12px);align-items:flex-start}
- #shoot{height:54px}#shoot kbd{display:none}
- #perks span,#danger{padding:6px 9px;font-size:10px}
+ [data-state=playing] #perks{right:auto;left:max(5%,calc(env(safe-area-inset-left) + 12px));bottom:var(--combat-bottom);align-items:flex-start}
+ #attack,#shoot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;width:var(--combat-size);height:var(--combat-size);border-radius:50%;border:2px solid #e6b76d;color:#ffe6ad;font:700 clamp(9px,2.4vmin,12px)/1 "Segoe UI",sans-serif;letter-spacing:.07em;box-shadow:0 3px 9px #0008,inset 0 0 0 3px #081919,inset 0 0 0 4px #ffdc9466;touch-action:none}
+ .weapon-icon{display:block;width:60%;height:60%;filter:drop-shadow(0 2px 1px #0009);pointer-events:none}
+ .touch-label{display:block}
+ #shoot{position:relative;background:radial-gradient(at 50% 20%,#214657,#08171d)}
+ #shoot:disabled{display:flex;filter:grayscale(.85);opacity:.65;cursor:default}
+ #rounds{position:absolute;top:-3px;right:-4px;min-width:1.65em;padding:0 .25em;border:1px solid #ebbd75;border-radius:1em;background:#102128;color:#fff0c1;font:700 13px/1.5 "Segoe UI",sans-serif;letter-spacing:0}
+ #perks>span,#danger{padding:6px 9px;font-size:10px}
  [data-state=playing] #danger:not(:empty){bottom:auto;top:16%}
- #attack{right:0;bottom:calc(100% + 12px)}
  body:has(#danger:not(:empty)) #hint{top:23%}
 }
 @media(max-height:510px){
  .how{display:none!important}
  #guideBtn{padding:6px 12px;font-size:10px}
  #guide article{padding:15px 24px}
- #perks span{font-size:9px;padding:3px 7px}
+ #perks>span{font-size:9px;padding:3px 7px}
  #guide{padding:6px}
 }
 
@@ -379,17 +382,40 @@ body:has(#guide:not([hidden])){touch-action:pan-y}
   <button id="action">Press Enter to start</button>
   <button id="guideBtn">How to play</button>
   <div class="how desktop"><span><kbd>←</kbd><kbd>→</kbd> Move</span><span><kbd>↑</kbd> Jump</span><span><kbd>↓</kbd> Slide</span><span><kbd>A</kbd> Strike</span><span><kbd>S</kbd> Fire</span><span><kbd>P</kbd> Pause</span></div>
-  <div class="how mobile">Swipe to move · Tap A to attack</div>
+  <div class="how mobile">Swipe to move, jump or slide</div>
  </div>
 </section>
-<nav aria-label="Run controls">
- <button data-move="left" aria-label="Move left">←</button><button data-move="right" aria-label="Move right">→</button>
- <button data-move="down" aria-label="Slide">↓</button><button data-move="up" aria-label="Jump">↑</button>
-<button data-move="attack" id="attack" aria-label="Attack with mace">A<span>Attack</span></button>
+<nav aria-label="Melee control">
+ <button data-move="attack" id="attack" aria-label="Attack" aria-keyshortcuts="A">
+  <svg class="weapon-icon" viewBox="0 0 64 64" aria-hidden="true">
+   <g transform="rotate(40 32 32)" stroke-linejoin="round">
+    <path fill="#824126" stroke="#ffc478" stroke-width="2" d="M29 6h6v57h-6z"/>
+    <path stroke="#e2a04d" stroke-width="3" d="M28 36h8m-8 6h8m-8 6h8m-8 6h8m-9 7h10"/>
+    <path fill="#718693" stroke="#e5f5ff" stroke-width="2" d="M29 14Q18 15 12 6Q2 20 10 35Q17 25 29 25ZM35 14Q46 15 52 6Q62 20 54 35Q47 25 35 25Z"/>
+    <path fill="#e5f5ff" d="M12 7Q3 20 10 34L14 29Q9 21 15 11ZM52 7Q61 20 54 34L50 29Q55 21 49 11Z"/>
+    <path fill="#f5b442" stroke="#ffe6a3" stroke-width="2" d="M32 1l6 12v13l-6 6-6-6V13Z"/>
+    <path fill="#9e3411" d="M32 14l4 6-4 6-4-6Z"/>
+   </g>
+  </svg>
+  Attack
+ </button>
 </nav>
 <aside id="perks" aria-label="Active boosters">
  <span id="veilStat"></span><span id="wardStat"></span>
- <button data-move="shoot" id="shoot" aria-keyshortcuts="S" aria-label="Fire Super Gun"><kbd>S</kbd> Fire <b id="rounds"></b></button>
+ <button data-move="shoot" id="shoot" aria-keyshortcuts="S" aria-label="Shoot" aria-describedby="rounds" disabled>
+  <span class="desktop"><kbd>S</kbd> Fire</span>
+  <svg class="weapon-icon" viewBox="0 0 64 64" aria-hidden="true">
+   <g transform="rotate(-24 32 32)" stroke-linejoin="round">
+    <path fill="#873f22" stroke="#e9a355" stroke-width="3" d="M7 18h24v17H20l-4 17H4l6-18H4V22Z"/>
+    <path fill="none" stroke="#e9a355" stroke-width="3" d="M29 34q2 12-11 9"/>
+    <path fill="#364c5a" stroke="#c9e0e7" stroke-width="2" d="M25 16h35v9H25zM25 26h35v9H25z"/>
+    <path fill="#ff862c" d="M30 19h25v3H30zM30 29h25v3H30z"/>
+    <path fill="#da8b31" stroke="#ffe296" stroke-width="1.5" d="M22 14h7v23h-7zM40 15h5v21h-5zM54 14h6v23h-6z"/>
+    <path fill="#ffc66e" d="M13 20l6 6-6 6-6-6zM8 45l8-2-1 4-8 2Z"/>
+   </g>
+  </svg>
+  <span class="touch-label">Shoot</span><b id="rounds">0</b>
+ </button>
 </aside>
 <div id="danger"></div>
 <section id="guide" hidden aria-labelledby="guideTitle" role="dialog" aria-modal="true">
@@ -400,18 +426,18 @@ body:has(#guide:not([hidden])){touch-action:pan-y}
   <div class="manual">
    <div>
     <h3>Run the temple</h3>
-    <p>Use the arrow keys or swipe in the same direction. On mobile, tap the attack and fire buttons.</p>
-    <p class="keys"><kbd>←</kbd><kbd>→</kbd> Change lanes<br><kbd>↑</kbd> Jump over spikes<br><kbd>↓</kbd> Slide under gates<br><kbd>P</kbd> Pause or resume</p>
+    <p class="touch-label">Swipe left or right to change lanes, up to jump and down to slide. Tap Attack to strike or Shoot to fire when you have ammo.</p>
+    <p class="keys desktop"><kbd>&larr;</kbd><kbd>&rarr;</kbd> Change lanes<br><kbd>&uarr;</kbd> Jump over spikes<br><kbd>&darr;</kbd> Slide under gates<br><kbd>P</kbd> Pause or resume</p>
     <h3>Heart lanterns</h3>
-    <p>Start with one life. Line up with a green lantern and press or tap <b>A</b> to break it. Carry up to three revives. Each saves you from one hit.</p>
+    <p>Start with one life. Line up with a green lantern and press <b>A</b> or tap <b>Attack</b> to break it. Carry up to three revives. Each saves you from one hit.</p>
     <p>Lanterns appear randomly for the first 1,000 m, then once per kilometre.</p>
    </div>
    <div>
     <h3>Win a random booster</h3>
-    <p>Stay in the hammer demon’s path and hit <b>A</b> when it comes within reach. A strike earns a random booster. It shatters an active shield or costs nothing while invisible. Otherwise it costs <b>one revive</b>. With no protection or revives, dodge or the hound catches you.</p>
+    <p>Stay in the hammer demon’s path and press <b>A</b> or tap <b>Attack</b> when it comes within reach. A strike earns a random booster. It shatters an active shield or costs nothing while invisible. Otherwise it costs <b>one revive</b>. With no protection or revives, dodge or the hound catches you.</p>
     <p><strong>Invisibility</strong> &nbsp;Pass through obstacles unharmed for 10 seconds.</p>
     <p><strong>Shield</strong> &nbsp;Absorb one obstacle hit. The shield shatters on impact.</p>
-    <p><strong>Super Gun</strong> &nbsp;Press <b>S</b> or tap <b>Fire</b> to clear the nearest obstacle within 24 m. Every pickup adds <b>five shots</b> to your remaining ammo. Shooting a hammer earns no booster.</p>
+    <p><strong>Super Gun</strong> &nbsp;Press <b>S</b> or tap <b>Shoot</b> to clear the nearest obstacle within 24 m. Every pickup adds <b>five shots</b> to your remaining ammo. Shooting a hammer earns no booster.</p>
    </div>
   </div>
   <div class="pitNote"><b>Broken bridges</b> &nbsp;After 1,500 m, watch for collapsing stone and stay on solid ground. Jump or slide past obstacles. Guns cannot fire on a bridge. Falling ends your run, even with boosters or revives.</div>
@@ -83459,9 +83485,10 @@ function aimSwing(){
 
 
 let message='',flashTime=0,lastShown='',cameraX=0;
+const touchControls=matchMedia('(pointer:coarse),(max-width:760px)');
 function state(next){
  mode=next;document.body.dataset.state=mode;
- $('#action').textContent=mode==='ready'?'Press Enter to start':mode==='paused'?'Resume':'Run again';
+ $('#action').textContent=mode==='ready'?(touchControls.matches?'Tap to start':'Press Enter to start'):mode==='paused'?'Resume':'Run again';
  $('#title').textContent=mode==='ready'?'Emberfall':mode==='paused'?'Paused':'Fallen';
  $('#sub').textContent=mode==='ready'?'The sunken temple':mode==='paused'?'Emberfall':fallen?'Lost to the abyss':caughtByDebt?'No revives left':Math.floor(distance)>record?'New best':'Caught by the ash hound';
  $('#result').textContent=Math.floor(distance)+' m   ·   '+gems+' shards';
@@ -83763,12 +83790,12 @@ function tutorialHint(row){
  if(moveCount>=3)return '';
  const l=nextLantern();
  if(l?.first&&canReach(l)&&!attackQueued&&!cut&&l.at-distance>1.08)
-  return 'A  ·  Break the heart lantern';
+  return touchControls.matches?'Tap Attack to break the lantern':'A  ·  Break the heart lantern';
  if(!row||row.tutorialIndex<1||row.tutorialIndex>2)return '';
  const eta=(row.at-distance)/max(1,speed);
  if(eta>.77||eta<.09)return '';
- if(row.kind==='jump'&&!jump)return '↑  Jump';
- if(row.kind==='slide'&&!slide)return '↓  Slide';
+ if(row.kind==='jump'&&!jump)return touchControls.matches?'Swipe up to jump':'↑  Jump';
+ if(row.kind==='slide'&&!slide)return touchControls.matches?'Swipe down to slide':'↓  Slide';
  return ''
 }
 function hud(){
@@ -83776,8 +83803,9 @@ function hud(){
  const signal=mode==='playing'?(flashTime?message:tutorialHint(row)):'';
  const reach=mode==='playing'&&!jump&&!slide?meleeTarget():null;
  const demon=reach?.kind==='hammer';
- const danger=!demon?'':guard?'A  ·  Strike demon  ·  Shield shatters':
-  veilTime?'A  ·  Strike demon  ·  Free':reserves?'A  ·  Strike demon  −1 ♥':'No ♥  ·  Dodge demon';
+ const strike=touchControls.matches?'Tap Attack':'A  ·  Strike demon';
+ const danger=!demon?'':guard?strike+'  ·  Shield shatters':
+  veilTime?strike+'  ·  Free':reserves?strike+'  −1 ♥':'No ♥  ·  Dodge demon';
  $('#attack').classList.toggle('armed',!!reach);
  $('#attack').classList.toggle('swing',!!cut||!!attackQueued);
  $('#shoot').classList.toggle('armed',!!aimGate());
@@ -83789,7 +83817,7 @@ function hud(){
   $('#danger').classList.toggle('risk',demon&&!guard&&!veilTime&&!reserves);
   $('#veilStat').textContent=seconds?'Invisible  ·  '+seconds+' s':'';
   $('#wardStat').textContent=guard?'Shield  ·  1 hit':'';
-  $('#shoot').hidden=!ammo;$('#rounds').textContent=ammo;
+  $('#shoot').disabled=!ammo;$('#rounds').textContent=ammo;
   $('#distance').textContent=metres;$('#best').textContent=Math.max(best,metres)+' m';$('#shards').textContent=gems;
   $('#hint').textContent=signal;
   $('#hint').classList.toggle('bonus',flashTime>0);
@@ -84028,7 +84056,7 @@ guide.hidden=true;
 function closeGuide(){guide.hidden=true;$('#action').focus?.()}
 function openGuide(){
  guide.hidden=false;
- $('#guidePlay').textContent=mode==='paused'?'Press Enter to resume':'Press Enter to start';
+ $('#guidePlay').textContent=(touchControls.matches?'Tap':'Press Enter')+(mode==='paused'?' to resume':' to start');
  $('#guide article').scrollTop=0;$('#guide article').focus?.()
 }
 $('#guideBtn').onclick=openGuide;
